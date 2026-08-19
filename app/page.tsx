@@ -268,7 +268,7 @@ export default function LudderzPortfolio() {
           <div ref={parallaxProps.ref} className="transition-transform duration-100 ease-out will-change-transform">
             <h1 className="text-[11vw] md:text-[140px] font-black tracking-tighter uppercase leading-[0.85] drop-shadow-2xl">
               <span className="block">BUILDING</span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-400">HEAVY SITES</span>
+              <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-400">HEAVY STUFF</span>
               <span className="block text-[#ff5500]">THAT WORKS.</span>
             </h1>
           </div>
@@ -285,8 +285,8 @@ export default function LudderzPortfolio() {
           >
              <a href="#projects" className="bg-[#ff5500] text-black px-6 py-3 font-bold hover:bg-white transition-colors">View Projects</a>
              <button 
-                onClick={() => setIsDiscordOpen(true)}
-                className="bg-zinc-800 border border-zinc-700 text-white px-6 py-3 hover:bg-zinc-700 transition-colors flex items-center gap-2 cursor-pointer"
+               onClick={() => setIsDiscordOpen(true)}
+               className="bg-zinc-800 border border-zinc-700 text-white px-6 py-3 hover:bg-zinc-700 transition-colors flex items-center gap-2 cursor-pointer"
              >
                 <Disc3 size={16} className='text-[#ff5500]'/> Discord
              </button>
