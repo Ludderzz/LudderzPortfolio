@@ -268,7 +268,7 @@ export default function LudderzPortfolio() {
           <div ref={parallaxProps.ref} className="transition-transform duration-100 ease-out will-change-transform">
             <h1 className="text-[11vw] md:text-[140px] font-black tracking-tighter uppercase leading-[0.85] drop-shadow-2xl">
               <span className="block">BUILDING</span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-400">HEAVY SHIT</span>
+              <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-400">HEAVY SITES</span>
               <span className="block text-[#ff5500]">THAT WORKS.</span>
             </h1>
           </div>
