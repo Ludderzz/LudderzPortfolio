@@ -394,7 +394,7 @@ export default function LudderzPortfolio() {
               Send a request to connect. Please include context regarding who you are and why you are reaching out. Serious inquiries only.
             </p>
             <div className="bg-zinc-900 border border-zinc-700 p-4 font-mono text-lg text-center text-white tracking-wider select-all">
-              Ludderz
+              ludderz
             </div>
             <p className='text-xs text-zinc-600 mt-4 text-center'>Copy username</p>
           </motion.div>
