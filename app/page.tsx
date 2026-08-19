@@ -58,6 +58,12 @@ const projects = [
     tech: ['TS', 'Postgres', 'React', 'Vite'],
     link: 'https://github.com/Ludderzz/webcircuit',
   },
+    {
+    title: 'First Demo Dectectors for Minecraft',
+    desc: 'These are demos of what I have made, this is a first time project for me',
+    tech: ['Java', 'Spigot', 'NMS'],
+    link: 'https://github.com/Ludderzz/DEMODETECTION/',
+  },
 ];
 
 export default function LudderzPortfolio() {
