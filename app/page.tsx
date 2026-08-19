@@ -86,12 +86,14 @@ export default function LudderzPortfolio() {
       const scrollPos = window.scrollY + window.innerHeight / 3;
       const heroEl = document.getElementById('hero');
       const projectsEl = document.getElementById('projects');
+      const galleryEl = document.getElementById('gallery');
       const aboutEl = document.getElementById('about');
       const discordEl = document.getElementById('discord');
 
       const positions = [
         heroEl?.offsetTop || 0,
         projectsEl?.offsetTop || 0,
+        galleryEl?.offsetTop || 0,
         aboutEl?.offsetTop || 0,
         discordEl?.offsetTop || 0,
       ];
@@ -158,13 +160,14 @@ export default function LudderzPortfolio() {
         }
       `}</style>
 
-      {/* --- CUSTOM 4-DOT VERTICAL SCROLL NAVIGATION --- */}
+      {/* --- CUSTOM VERTICAL SCROLL NAVIGATION --- */}
       <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col items-center gap-4 bg-black/60 backdrop-blur-md border border-zinc-800 p-3 rounded-full">
         {[
           { id: 'hero', label: '01 / SYSTEM_INIT' },
           { id: 'projects', label: '02 / PROJECTS' },
-          { id: 'about', label: '03 / PROFILE' },
-          { id: 'discord', label: '04 / DIRECT_COMM' },
+          { id: 'gallery', label: '03 / GARAGE_SPECS' },
+          { id: 'about', label: '04 / PROFILE' },
+          { id: 'discord', label: '05 / DIRECT_COMM' },
         ].map((item, idx) => (
           <button
             key={item.id}
@@ -333,10 +336,78 @@ export default function LudderzPortfolio() {
           </div>
         </section>
 
+        {/* --- GARAGE SPECS / CAR GALLERY SECTION (NEW) --- */}
+        <section id="gallery" className="px-6 md:p-12 lg:p-20 max-w-7xl mx-auto border border-zinc-900 bg-zinc-950/50">
+          <div className="flex items-center justify-between mb-12 pb-8 border-b border-zinc-800">
+            <div>
+              <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400">02 / GARAGE_SPECS</h2>
+              <p className="text-2xl md:text-3xl font-black uppercase tracking-tight mt-2 text-white">Focus ST225 // Electric Orange</p>
+            </div>
+            <Wrench className="w-6 h-6 text-[#ff5500]" />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              className="space-y-4"
+            >
+              <div className="overflow-hidden border border-zinc-800 bg-[#080808] group relative">
+                <img 
+                  src="/car1.jpeg" 
+                  alt="Ford Focus ST225 Front Quarter View" 
+                  className="w-full h-[320px] md:h-[380px] object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 font-mono text-xs text-[#ff5500]">
+                  // FIG 01: FRONT_QUARTER_PROFILE
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              className="space-y-4"
+            >
+              <div className="overflow-hidden border border-zinc-800 bg-[#080808] group relative">
+                <img 
+                  src="/car2.jpeg" 
+                  alt="Ford Focus ST225 Rear View" 
+                  className="w-full h-[320px] md:h-[380px] object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 font-mono text-xs text-[#ff5500]">
+                  // FIG 02: REAR_EXHAUST_SETUP
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-xs">
+            <div className="bg-[#080808] border border-zinc-800 p-4">
+              <span className="text-zinc-500 block mb-1">ENGINE</span>
+              <span className="text-white font-bold">2.5L 5-Cylinder Turbo</span>
+            </div>
+            <div className="bg-[#080808] border border-zinc-800 p-4">
+              <span className="text-zinc-500 block mb-1">EXTERIOR</span>
+              <span className="text-white font-bold">Electric Orange</span>
+            </div>
+            <div className="bg-[#080808] border border-zinc-800 p-4">
+              <span className="text-zinc-500 block mb-1">TUNING</span>
+              <span className="text-white font-bold">Dreamscience iMap</span>
+            </div>
+            <div className="bg-[#080808] border border-zinc-800 p-4">
+              <span className="text-zinc-500 block mb-1">EXHAUST</span>
+              <span className="text-white font-bold">Milltek / Decat</span>
+            </div>
+          </div>
+        </section>
+
         {/* --- ABOUT SECTION --- */}
         <section id="about" className="px-6 md:p-12 lg:p-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 items-start border border-zinc-900 bg-zinc-950/50">
             <div className='lg:col-span-1 sticky top-24'>
-                <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-4">02 / OPERATOR_PROFILE</h2>
+                <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-4">03 / OPERATOR_PROFILE</h2>
                 <Wrench className="w-16 h-16 text-[#ff5500] opacity-20"/>
             </div>
             
@@ -356,7 +427,7 @@ export default function LudderzPortfolio() {
         {/* --- DISCORD SECTION --- */}
         <section id="discord" className="px-6 md:p-12 lg:p-20 max-w-7xl mx-auto border border-zinc-900 bg-zinc-950/50 text-center">
             <Bot className="w-12 h-12 text-[#ff5500] mx-auto mb-8 opacity-50"/>
-            <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-6">03 / DIRECT_COMM</h2>
+            <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-6">04 / DIRECT_COMM</h2>
             <p className="text-6xl md:text-8xl font-black tracking-tighter uppercase text-white mb-12">Ludderz</p>
             
             <button 
