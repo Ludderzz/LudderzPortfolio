@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowUpRight, Server, Wrench, Bot, X, Disc3, Terminal as TermIcon, Activity } from 'lucide-react';
+import { ArrowUpRight, Server, Wrench, Bot, X, Disc3, Terminal as TermIcon, ShieldCheck, MessageSquare, Activity } from 'lucide-react';
 
 // --- UTILITY: MOUSE PARALLAX HOOK ---
 const useMouseParallax = (strength = 25) => {
@@ -93,6 +93,7 @@ export default function LudderzPortfolio() {
       const heroEl = document.getElementById('hero');
       const projectsEl = document.getElementById('projects');
       const galleryEl = document.getElementById('gallery');
+      const metricsEl = document.getElementById('metrics');
       const aboutEl = document.getElementById('about');
       const discordEl = document.getElementById('discord');
 
@@ -100,6 +101,7 @@ export default function LudderzPortfolio() {
         heroEl?.offsetTop || 0,
         projectsEl?.offsetTop || 0,
         galleryEl?.offsetTop || 0,
+        metricsEl?.offsetTop || 0,
         aboutEl?.offsetTop || 0,
         discordEl?.offsetTop || 0,
       ];
@@ -130,10 +132,13 @@ export default function LudderzPortfolio() {
 
     switch (cmd) {
       case 'help':
-        response = 'COMMANDS: help, stack, discord, location, clear';
+        response = 'COMMANDS: help, stack, metrics, discord, location, clear';
         break;
       case 'stack':
         response = 'STACK: Next.js, TypeScript, Tailwind, Node.js, Supabase, Java (Spigot/NMS), Docker';
+        break;
+      case 'metrics':
+        response = 'METRICS: 900 Atlas Cases (75% Accuracy), 522 Mutes Handled, 2 Servers Moderated';
         break;
       case 'discord':
         response = 'DISCORD HANDLE: Ludderz';
@@ -172,8 +177,9 @@ export default function LudderzPortfolio() {
           { id: 'hero', label: '01 / SYSTEM_INIT' },
           { id: 'projects', label: '02 / PROJECTS' },
           { id: 'gallery', label: '03 / GARAGE_SPECS' },
-          { id: 'about', label: '04 / PROFILE' },
-          { id: 'discord', label: '05 / DIRECT_COMM' },
+          { id: 'metrics', label: '04 / COMMUNITY_METRICS' },
+          { id: 'about', label: '05 / PROFILE' },
+          { id: 'discord', label: '06 / DIRECT_COMM' },
         ].map((item, idx) => (
           <button
             key={item.id}
@@ -240,7 +246,7 @@ export default function LudderzPortfolio() {
                 type="text" 
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
-                placeholder="Type a command (try 'stack', 'discord', 'location')..."
+                placeholder="Type a command (try 'stack', 'metrics', 'discord')..."
                 className="bg-transparent w-full focus:outline-none text-zinc-100 font-mono text-xs"
                 autoFocus
               />
@@ -342,7 +348,7 @@ export default function LudderzPortfolio() {
           </div>
         </section>
 
-        {/* --- GARAGE SPECS / CAR GALLERY SECTION (NEW) --- */}
+        {/* --- GARAGE SPECS / CAR GALLERY SECTION --- */}
         <section id="gallery" className="px-6 md:p-12 lg:p-20 max-w-7xl mx-auto border border-zinc-900 bg-zinc-950/50">
           <div className="flex items-center justify-between mb-12 pb-8 border-b border-zinc-800">
             <div>
@@ -410,10 +416,127 @@ export default function LudderzPortfolio() {
           </div>
         </section>
 
+        {/* --- COMMUNITY & MODERATION METRICS SECTION (NEW) --- */}
+        <section id="metrics" className="px-6 md:p-12 lg:p-20 max-w-7xl mx-auto border border-zinc-900 bg-zinc-950/50">
+          <div className="flex items-center justify-between mb-12 pb-8 border-b border-zinc-800">
+            <div>
+              <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400">03 / COMMUNITY_METRICS</h2>
+              <p className="text-2xl md:text-3xl font-black uppercase tracking-tight mt-2 text-white">Network Oversight & Enforcement Track Record</p>
+            </div>
+            <ShieldCheck className="w-6 h-6 text-[#ff5500]" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
+            {/* Stat Card 1: Bans */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-[#080808] border border-zinc-800 p-8 flex flex-col justify-between hover:border-[#ff5500]/50 transition-colors"
+            >
+              <div>
+                <div className="text-zinc-500 text-xs uppercase tracking-widest mb-4 flex items-center justify-between">
+                  <span>ACTIVE ENFORCEMENT</span>
+                  <ShieldCheck className="w-4 h-4 text-[#ff5500]" />
+                </div>
+                <div className="text-5xl md:text-6xl font-black text-white tracking-tighter mb-2">200+</div>
+                <div className="text-xs text-[#ff5500] tracking-wider mb-6">BANS ISSUED</div>
+              </div>
+              <div className="border-t border-zinc-900 pt-4 text-xs text-zinc-400">
+                Logged and processed over a concentrated <span className="text-white font-bold">2-week window</span> of active review.
+              </div>
+            </motion.div>
+            {/* Stat Card 1: Atlas */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-[#080808] border border-zinc-800 p-8 flex flex-col justify-between hover:border-[#ff5500]/50 transition-colors"
+            >
+              <div>
+                <div className="text-zinc-500 text-xs uppercase tracking-widest mb-4 flex items-center justify-between">
+                  <span>ATLAS VERIFICATION HYPIXEL</span>
+                  <Activity className="w-4 h-4 text-[#ff5500]" />
+                </div>
+                <div className="text-5xl md:text-6xl font-black text-white tracking-tighter mb-2">76%</div>
+                <div className="text-xs text-[#ff5500] tracking-wider mb-6">ACCURACY RATING</div>
+              </div>
+              <div className="border-t border-zinc-900 pt-4 text-xs text-zinc-400">
+                Validated across <span className="text-white font-bold">900+ total games</span> reviewed for telemetry anomalies and combat behavior.
+              </div>
+            </motion.div>
+
+            {/* Stat Card 2: Mutes */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-[#080808] border border-zinc-800 p-8 flex flex-col justify-between hover:border-[#ff5500]/50 transition-colors"
+            >
+              <div>
+                <div className="text-zinc-500 text-xs uppercase tracking-widest mb-4 flex items-center justify-between">
+                  <span>CHAT ENFORCEMENT</span>
+                  <MessageSquare className="w-4 h-4 text-[#ff5500]" />
+                </div>
+                <div className="text-5xl md:text-6xl font-black text-white tracking-tighter mb-2">550+</div>
+                <div className="text-xs text-[#ff5500] tracking-wider mb-6">MUTES LOGGED</div>
+              </div>
+              <div className="border-t border-zinc-900 pt-4 text-xs text-zinc-400">
+                Direct community moderation handling toxicity, de-escalation, and chat filtering cleanly.
+              </div>
+            </motion.div>
+
+            {/* Stat Card 3: Servers Helped */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-[#080808] border border-zinc-800 p-8 flex flex-col justify-between hover:border-[#ff5500]/50 transition-colors"
+            >
+              <div>
+                <div className="text-zinc-500 text-xs uppercase tracking-widest mb-4 flex items-center justify-between">
+                  <span>ENVIRONMENT SUPPORT</span>
+                  <Server className="w-4 h-4 text-[#ff5500]" />
+                </div>
+                <div className="text-5xl md:text-6xl font-black text-white tracking-tighter mb-2">02</div>
+                <div className="text-xs text-[#ff5500] tracking-wider mb-6">SERVERS ASSISTED</div>
+              </div>
+              <div className="border-t border-zinc-900 pt-4 text-xs text-zinc-400">
+                Hands-on server history helping manage player bases, staff operations, and rule application.
+              </div>
+            </motion.div>
+
+            {/* Stat Card 1: GitHub Repos */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-[#080808] border border-zinc-800 p-8 flex flex-col justify-between hover:border-[#ff5500]/50 transition-colors group"
+            >
+              <div>
+                <div className="text-zinc-500 text-xs uppercase tracking-widest mb-4 flex items-center justify-between">
+                  <span>GITHUB REPOSITORIES</span>
+                  <a href="https://github.com/Ludderzz" target="_blank" rel="noreferrer" className="text-zinc-600 group-hover:text-[#ff5500] transition-colors">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
+                <div className="text-5xl md:text-6xl font-black text-white tracking-tighter mb-2">70+</div>
+                <div className="text-xs text-[#ff5500] tracking-wider mb-6">SHIPPED CODEBASES</div>
+              </div>
+              <div className="border-t border-zinc-900 pt-4 text-xs text-zinc-400">
+                Full-stack apps, Java plugins, utilities, and experimental architectures.
+              </div>
+            </motion.div>
+            
+          </div>
+        </section>
+
         {/* --- ABOUT SECTION --- */}
         <section id="about" className="px-6 md:p-12 lg:p-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 items-start border border-zinc-900 bg-zinc-950/50">
             <div className='lg:col-span-1 sticky top-24'>
-                <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-4">03 / OPERATOR_PROFILE</h2>
+                <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-4">04 / OPERATOR_PROFILE</h2>
                 <Wrench className="w-16 h-16 text-[#ff5500] opacity-20"/>
             </div>
             
@@ -433,7 +556,7 @@ export default function LudderzPortfolio() {
         {/* --- DISCORD SECTION --- */}
         <section id="discord" className="px-6 md:p-12 lg:p-20 max-w-7xl mx-auto border border-zinc-900 bg-zinc-950/50 text-center">
             <Bot className="w-12 h-12 text-[#ff5500] mx-auto mb-8 opacity-50"/>
-            <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-6">04 / DIRECT_COMM</h2>
+            <h2 className="font-mono text-sm tracking-widest uppercase text-zinc-400 mb-6">05 / DIRECT_COMM</h2>
             <p className="text-6xl md:text-8xl font-black tracking-tighter uppercase text-white mb-12">Ludderz</p>
             
             <button 
