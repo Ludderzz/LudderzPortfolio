@@ -59,7 +59,7 @@ const projects = [
     link: 'https://github.com/Ludderzz/webcircuit',
   },
     {
-    title: 'First Demo Dectectors for Minecraft',
+    title: 'First Demo Detectors for Minecraft',
     desc: 'These are demos of what I have made, this is a first time project for me',
     tech: ['Java', 'Spigot', 'NMS'],
     link: 'https://github.com/Ludderzz/DEMODETECTION/',
