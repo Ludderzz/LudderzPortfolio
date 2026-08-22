@@ -132,16 +132,19 @@ export default function LudderzPortfolio() {
 
     switch (cmd) {
       case 'help':
-        response = 'COMMANDS: help, stack, metrics, discord, location, clear';
+        response = 'COMMANDS: help, stack, metrics, discord, location, clear, car';
         break;
       case 'stack':
         response = 'STACK: Next.js, TypeScript, Tailwind, Node.js, Supabase, Java (Spigot/NMS), Docker';
         break;
       case 'metrics':
-        response = 'METRICS: 900 Atlas Cases (75% Accuracy), 522 Mutes Handled, 2 Servers Moderated';
+        response = 'METRICS: 1000+ Atlas Cases (76% Accuracy), 550+ Mutes Handled, 70+ GitHub Repos';
         break;
       case 'discord':
-        response = 'DISCORD HANDLE: Ludderz';
+        response = 'DISCORD HANDLE: ludderz';
+        break;
+      case 'car':
+        response = 'Ford Focus ST225';
         break;
       case 'location':
         response = 'LOCATION: UK';
