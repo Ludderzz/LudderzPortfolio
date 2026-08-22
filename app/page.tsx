@@ -462,7 +462,7 @@ export default function LudderzPortfolio() {
                 <div className="text-xs text-[#ff5500] tracking-wider mb-6">ACCURACY RATING</div>
               </div>
               <div className="border-t border-zinc-900 pt-4 text-xs text-zinc-400">
-                Validated across <span className="text-white font-bold">900+ total games</span> reviewed for telemetry anomalies and combat behavior.
+                Validated across <span className="text-white font-bold">1,000+ total games</span> reviewed for telemetry anomalies and combat behavior.
               </div>
             </motion.div>
 
