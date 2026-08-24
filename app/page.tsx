@@ -469,6 +469,26 @@ export default function LudderzPortfolio() {
               </div>
             </motion.div>
 
+             <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-[#080808] border border-zinc-800 p-8 flex flex-col justify-between hover:border-[#ff5500]/50 transition-colors"
+            >
+              <div>
+                <div className="text-zinc-500 text-xs uppercase tracking-widest mb-4 flex items-center justify-between">
+                  <span>Unique housing bot reports</span>
+                  <MessageSquare className="w-4 h-4 text-[#ff5500]" />
+                </div>
+                <div className="text-5xl md:text-6xl font-black text-white tracking-tighter mb-2">150+</div>
+                <div className="text-xs text-[#ff5500] tracking-wider mb-6">BOTS REPORTED</div>
+              </div>
+              <div className="border-t border-zinc-900 pt-4 text-xs text-zinc-400">
+                All the bots that keep leaving and joining, gathering your housing data. GONE.
+              </div>
+            </motion.div>
+
             {/* Stat Card 2: Mutes */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
